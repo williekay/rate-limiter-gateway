@@ -8,6 +8,7 @@ COPY src ./src
 COPY scripts ./scripts
 
 RUN useradd --create-home appuser && mkdir -p /data && chown appuser /data
+RUN chmod -R a+rX /app
 USER appuser
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \

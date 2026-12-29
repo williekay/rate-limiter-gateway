@@ -56,6 +56,8 @@ make test                                   # or: PYTHONPATH=src python -m unitt
 docker compose up --build                   # gateway + SQLite volume
 ```
 
+Docker build and run verified Dec 29, 2026: image `williekay/rate-limiter-gateway:local` built from this Dockerfile and the container health endpoint returned 200.
+
 Configuration is environment-only (see `.env.example`): host, port, default
 limit numbers, optional `RLG_DATABASE_PATH` for the audit trail, log level,
 and comma-separated allow/block lists. No secrets anywhere in the config.
