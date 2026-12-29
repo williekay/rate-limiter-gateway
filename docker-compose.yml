@@ -1,0 +1,17 @@
+services:
+  rate-limiter-gateway:
+    build: .
+    image: rate-limiter-gateway:local
+    ports:
+      - "8080:8080"
+    environment:
+      RLG_HOST: "0.0.0.0"
+      RLG_PORT: "8080"
+      RLG_DATABASE_PATH: "/data/gateway.db"
+      RLG_LOG_LEVEL: "INFO"
+    volumes:
+      - app-data:/data
+    restart: unless-stopped
+
+volumes:
+  app-data:

@@ -8,6 +8,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
@@ -19,3 +20,9 @@ jobs:
         run: PYTHONPATH=src python -m unittest discover -s tests -v
       - name: Run demo
         run: python scripts/demo.py
+      - name: Secret scan (common credential shapes)
+        run: |
+          if grep -RInE '(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)' \
+            --exclude-dir=.git --exclude-dir=__pycache__ .; then
+            echo "possible credential found" && exit 1
+          fi
