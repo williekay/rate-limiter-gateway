@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rate-limiter-gateway"
+version = "0.1.0"
+description = "Per-client rate limiting gateway: token bucket plus sliding window, 429 semantics"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "William Kwaw Nrenzah" }]
+dependencies = []
+
+[project.scripts]
+rate-limiter-gateway = "rate_limiter_gateway.server:serve"
+
+[tool.setuptools.packages.find]
+where = ["src"]
